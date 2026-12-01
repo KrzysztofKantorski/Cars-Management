@@ -5,8 +5,9 @@ import ApiError from "./ApiError";
 import { useCarUiStore } from "../store/useCarUiStore";
 import { Button } from "./ui/button";
 import { useAuthStore } from "../store/useAuthStore";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { queryKeys } from "../queries/queryKeys";
+import { Car } from "lucide-react";
 
 const EMPTY_FAVORITES: string[] = [];
 function FavoritesList (){
@@ -15,15 +16,17 @@ function FavoritesList (){
   const [isOpen, setIsOpen] = useState(false);
 
   //Get cars
-  const {
-  data: cars = [],
-  isPending,
-  isError,
-  error,
-  } = useQuery({
-    queryKey: queryKeys.cars,
-    queryFn: ({ signal }) => getCars(signal),
-  });
+   //Get cars
+    const {
+        data,
+        isPending,
+        isError,
+        error,
+        isFetching,
+        } = useQuery({
+        queryKey: ['cars'],
+        queryFn: ({ signal }) => getCars(undefined, signal)
+    });
 
   const favoriteCount =useCarUiStore(
     (state) => 
@@ -37,14 +40,11 @@ function FavoritesList (){
 
   const favoriteCarIds = user ? (favoriteCarIdsByUser[user.id] ?? EMPTY_FAVORITES) : EMPTY_FAVORITES;
 
-
+  // Get only favorite cars
+  const favoriteCars = data?.items.filter((car) =>
+    favoriteCarIds.includes(car.id),
+  ) ?? [];
   
-  //Get only favorite cars
-  const favoriteCars = cars.filter((car)=>{
-    const matchesFavorite = favoriteCarIds.includes(car.id);
-    return matchesFavorite;
-  })
-
 
   if (isPending) {
     return <Loading />;

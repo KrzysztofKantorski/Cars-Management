@@ -58,7 +58,7 @@ function createServiceError(error: unknown, message: string): Error
 
 //Get cars
 export async function getCars(
-    query: CarQuery,
+    query?: CarQuery,
     signal? : AbortSignal): Promise<PagedResult<Car>>
 {
 
@@ -66,37 +66,26 @@ export async function getCars(
     {
         //Get params
         const params = new URLSearchParams();
-        params.set("pageNumber", String(query.pageNumber));
-        params.set("pageSize", String(query.pageSize));
+        params.set("pageNumber", String(query?.pageNumber ?? 1));
+        params.set("pageSize", String(query?.pageSize ?? 10));
 
-        if (query.search.trim()) 
-        {
+        if (query?.search?.trim()) {
             params.set("search", query.search.trim());
         }
-
-
-        if (query.fuelType) 
-        {
+        if (query?.fuelType) {
             params.set("fuelType", query.fuelType);
         }
-
-
-        if (query.bodyType) 
-        {
+        if (query?.bodyType) {
             params.set("bodyType", query.bodyType);
         }
-
-        if (query.sortBy) 
-        {
+        if (query?.sortBy) {
             params.set("sortBy", query.sortBy);
         }
-
-        if (query.sortDirection)
-        {
+        if (query?.sortDirection) {
             params.set("sortDirection", query.sortDirection);
         }
 
-        for (const featureId of query.featureIds) {
+        for (const featureId of query?.featureIds ?? []) {
             params.append("featureIds", featureId);
         }
 
