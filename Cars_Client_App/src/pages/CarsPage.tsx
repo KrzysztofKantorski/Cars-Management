@@ -10,6 +10,7 @@ import { queryKeys } from "../queries/queryKeys";
 import { useSearchParams } from "react-router";
 import type { CarQuery } from "../models/CarQuery";
 import CarFilters from "../components/CarFilters";
+import CarsPagination from "../components/CarsPagination";
 
 
 
@@ -57,8 +58,6 @@ function CarsPage() {
         isPending,
         isError,
         error,
-        isFetching,
-        isPlaceholderData,
         } = useQuery({
         queryKey: queryKeys.cars(query),
         queryFn: ({ signal }) => getCars(query, signal),
@@ -228,6 +227,16 @@ function CarsPage() {
                     </div>
                 )}
             </div>
+
+            <CarsPagination
+                pageNumber={query.pageNumber}
+                pageSize={query.pageSize}
+                totalPages={totalPages}
+                onPageChange={(page) => UpdateQueryParams({ pageNumber: page })}
+                onPageSizeChange={(size) =>
+                UpdateQueryParams({ pageSize: size, pageNumber: 1 })
+                }
+            />
         </div>  
             
         </>
