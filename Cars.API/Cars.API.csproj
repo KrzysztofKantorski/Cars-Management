@@ -33,6 +33,7 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\uploads\cars\" />
+    <Folder Include="wwwroot\uploads\cars\" />
   </ItemGroup>
 
 </Project>
